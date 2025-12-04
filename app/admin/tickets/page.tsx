@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { useData } from "@/context/DataContext";
 import {
@@ -24,7 +24,7 @@ import {
 } from "@/components/ui/select";
 import { Search, Ticket, DollarSign, Users, Filter, X, Calendar, Mail, User } from "lucide-react";
 
-export default function TicketsPage() {
+function TicketsContent() {
   const searchParams = useSearchParams();
   const locationFilter = searchParams.get("location");
   const { getTickets, getLocations } = useData();
@@ -254,5 +254,25 @@ export default function TicketsPage() {
         </div>
       </Card>
     </div>
+  );
+}
+
+export default function TicketsPage() {
+  return (
+    <Suspense fallback={
+      <div className="space-y-6">
+        <div>
+          <h1 className="text-3xl font-bold tracking-tight">All Tickets</h1>
+          <p className="text-muted-foreground">
+            View and manage all ticket purchases across campaigns
+          </p>
+        </div>
+        <div className="flex items-center justify-center h-64">
+          <p className="text-muted-foreground">Loading...</p>
+        </div>
+      </div>
+    }>
+      <TicketsContent />
+    </Suspense>
   );
 }
